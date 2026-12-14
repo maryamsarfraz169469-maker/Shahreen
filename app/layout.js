@@ -1,7 +1,7 @@
 import './globals.css';
 import { headers } from 'next/headers';
 
-const title = 'Happy Birthday, Rida!! 🎂';
+const title = 'Happy Birthday, Shahreen!! 🎂';
 const description = 'A drone show, made just for you. Tap to watch ✨';
 const IMG = '/og-birthday.jpg'; // 1200x630, face card (new file name = WhatsApp cannot use an old cached preview)
 
@@ -17,16 +17,16 @@ export async function generateMetadata() {
     site = `${proto.split(',')[0]}://${host.split(',')[0]}`;
   }
   const abs = new URL(IMG, site).toString();
-  const image = { url: abs, secureUrl: abs, width: 1200, height: 630, alt: 'Happy Birthday Rida - drone show', type: 'image/jpeg' };
+  const image = { url: abs, secureUrl: abs, width: 1200, height: 630, alt: 'Happy Birthday Shahreen - drone show', type: 'image/jpeg' };
   return {
     metadataBase: new URL(site),
     title,
     description,
-    applicationName: 'Happy Birthday Rida',
+    applicationName: 'Happy Birthday Shahreen',
     manifest: '/manifest.webmanifest',
-    appleWebApp: { capable: true, title: 'Happy Birthday Rida', statusBarStyle: 'black-translucent' },
+    appleWebApp: { capable: true, title: 'Happy Birthday Shahreen', statusBarStyle: 'black-translucent' },
     openGraph: {
-      title, description, type: 'website', siteName: 'Happy Birthday Rida', url: site, locale: 'en_US',
+      title, description, type: 'website', siteName: 'Happy Birthday Shahreen', url: site, locale: 'en_US',
       images: [image],
     },
     twitter: { card: 'summary_large_image', title, description, images: [abs] },

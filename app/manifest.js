@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: 'Happy Birthday, Rida!!',
-    short_name: 'Rida',
+    name: 'Happy Birthday, Shahreen!!',
+    short_name: 'Shahreen',
     description: 'A drone show, made just for you.',
     start_url: '/',
     display: 'standalone',
