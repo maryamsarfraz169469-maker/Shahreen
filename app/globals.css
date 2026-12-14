@@ -1,0 +1,25 @@
+html, body { margin: 0; height: 100%; background: #010208; overflow: hidden; color: #fff;
+  font-family: "Arial Black", Impact, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; position: fixed; inset: 0; }
+.headline { position: fixed; top: max(4.5vh, env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+  font-size: clamp(22px, 5.2vw, 54px); font-weight: 900; letter-spacing: .02em; pointer-events: none;
+  background: linear-gradient(90deg,#ff4d6d,#ffb703,#fff3b0,#4cc9f0,#b388ff,#ff4d6d); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255,150,200,.55)); animation: shimmer 7s linear infinite, rise 1.6s ease-out both; }
+@keyframes shimmer { to { background-position: 300% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.overlay { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; background: radial-gradient(ellipse at 50% 80%, #3a1650 0%, #07061a 60%, #010208 100%); text-align: center; padding: 24px; }
+.overlay h1 { margin: 0; font-size: clamp(26px, 7vw, 56px); line-height: 1.1; }
+.overlay p { margin: 0; font-family: system-ui, sans-serif; font-weight: 400; opacity: .8; font-size: clamp(14px, 3.6vw, 18px); max-width: 30ch; }
+.btn { border: 0; cursor: pointer; font: 900 clamp(16px, 4.4vw, 22px) "Arial Black", system-ui, sans-serif; color: #fff; padding: 16px 34px; border-radius: 999px;
+  background: linear-gradient(90deg,#ff4d6d,#b388ff); box-shadow: 0 0 28px rgba(255,77,109,.55); animation: pulse 1.6s ease-in-out infinite; }
+.btn:disabled { opacity: .5; animation: none; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+.mute { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25); background: rgba(10,6,20,.55); color: #fff; font-size: 20px; cursor: pointer; backdrop-filter: blur(6px); }
+@media (prefers-reduced-motion: reduce) { .headline, .btn { animation: none; } }
+.soundbar { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100vw - 24px); bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 6;
+  padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(8px); font: 700 15px system-ui, sans-serif; white-space: nowrap; animation: pulse 1.6s ease-in-out infinite; pointer-events: none; }
+.loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 16px system-ui, sans-serif; opacity: .7; pointer-events: none; }
